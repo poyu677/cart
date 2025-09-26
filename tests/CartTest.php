@@ -3,12 +3,12 @@
 use poyu\cart\Cart;
 use poyu\cart\Product;
 
-class CartTest extends PHPUnit_Framework_TestCase
+class CartTest extends \PHPUnit\Framework\TestCase
 {
     private $products = null;
     private $cart = null;
 
-    public function setUp()
+    public function setUp(): void
     {
         //set up products...
         $this->products = array(
@@ -21,51 +21,43 @@ class CartTest extends PHPUnit_Framework_TestCase
         $this->cart = new Cart();
     }
 
-    public function tearDown()
+    public function tearDown(): void
     {
         $this->products = null;
         $this->cart = null;
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Product cannot be paired
-     */
     public function testInvalidPair()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Product cannot be paired");
         $this->cart->addProduct($this->products[0]);
         $this->cart->checkout();
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Product cannot be paired
-     */
     public function testInvalidPair2()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Product cannot be paired");
         $this->cart->addProduct($this->products[0]);
         $this->cart->addProduct($this->products[1]);
         $this->cart->checkout();
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Product cannot be paired
-     */
     public function testInvalidPair3()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Product cannot be paired");
         $this->cart->addProduct($this->products[0]);
         $this->cart->addProduct($this->products[1]);
         $this->cart->addProduct($this->products[2]);
         $this->cart->checkout();
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Product cannot be paired
-     */
     public function testInvalidPair4()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Product cannot be paired");
         $this->cart->addProduct($this->products[0]);
         $this->cart->addProduct($this->products[0]);
         $this->cart->checkout();

@@ -1,3 +1,4 @@
-vendor/*
-reports/*
-*.swp
+/vendor/
+/composer.phar
+/.phpunit.result.cache
+/reports/

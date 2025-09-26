@@ -4,14 +4,14 @@ namespace poyu\cart;
 
 class Product
 {
-    private $name = "";
-    private $price = 0;
-    private $tag = "";
+    private mixed $name = "";
+    private int $price = 0;
+    private string $tag = "";
 
-    public function __construct($name, $price, $tag)
+    public function __construct(mixed $name, int $price, string $tag)
     {
         //check price
-        if (!is_int($price) or $price < 0) {
+        if ($price < 0) {
             throw new \Exception("Invalid price");
         }
 
@@ -25,17 +25,17 @@ class Product
         $this->tag = $tag;
     }
 
-    public function getName()
+    public function getName(): mixed
     {
         return $this->name;
     }
 
-    public function getPrice()
+    public function getPrice(): int
     {
         return $this->price;
     }
 
-    public function getTag()
+    public function getTag(): string
     {
         return $this->tag;
     }

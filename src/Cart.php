@@ -6,17 +6,17 @@ use poyu\cart\Product;
 
 class Cart
 {
-    private $greenProduct = null;
-    private $redProduct = null;
-    private $total = 0;
+    private array $greenProduct = [];
+    private array $redProduct = [];
+    private int $total = 0;
 
     public function __construct()
     {
-        $this->greenProduct = array();
-        $this->redProduct = array();
+        $this->greenProduct = [];
+        $this->redProduct = [];
     }
 
-    public function addProduct(Product $p)
+    public function addProduct(Product $p): void
     {
         if ($p->getTag() === "G") {
             $this->greenProduct []= $p;
@@ -25,7 +25,7 @@ class Cart
         }
     }
 
-    public function checkout()
+    public function checkout(): bool
     {
         if (sizeof($this->greenProduct) !== sizeof($this->redProduct)) {
             throw new \Exception("Product cannot be paired");
@@ -43,7 +43,7 @@ class Cart
         return true;
     }
 
-    public function getTotal()
+    public function getTotal(): int
     {
         return $this->total;
     }

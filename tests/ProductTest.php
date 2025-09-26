@@ -2,7 +2,7 @@
 
 use poyu\cart\Product;
 
-class ProductTest extends PHPUnit_Framework_TestCase
+class ProductTest extends \PHPUnit\Framework\TestCase
 {
     public function testConstructorSimple()
     {
@@ -12,21 +12,17 @@ class ProductTest extends PHPUnit_Framework_TestCase
         $this->assertEquals("G", $product->getTag());
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Invalid price
-     */
     public function testConstructorPriceException()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Invalid price");
         $product = new Product("Product", -10, "G");
     }
 
-    /**
-     * @expectedException \Exception
-     * @expectedExceptionMessage Invalid tag
-     */
     public function testConstructorTagException()
     {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage("Invalid tag");
         $product = new Product("Product", 100, "A");
     }
 }
